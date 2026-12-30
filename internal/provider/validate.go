@@ -3,7 +3,7 @@ package provider
 import (
 	"k8s.io/apimachinery/pkg/util/validation/field"
 
-	"github.com/openeverest/openeverest/v2/provider-runtime/controller"
+	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
 )
 
 // Validate checks the rules about the Instance alone and returns every error
