@@ -8,7 +8,7 @@ CONTAINER_TOOL ?= docker
 
 # OpenEverest ref (tag or branch) to take the OpenEverest CRDs from: the core
 # release go.mod requires. Move it together with go.mod.
-OPENEVEREST_BRANCH ?= v2.0.0-alpha.2
+OPENEVEREST_BRANCH ?= v2.0.0-rc.1
 
 # Image URL to use for building/pushing image targets
 IMG ?= ghcr.io/openeverest/provider-strimzi-kafka-dev:latest
@@ -170,16 +170,9 @@ load-openeverest-controller-image: ## Import the OpenEverest controller image in
 
 .PHONY: install-crds
 install-crds: ## Install OpenEverest CRDs (and your operator's CRDs) into the cluster.
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/core.openeverest.io_providers.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/core.openeverest.io_instances.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/core.openeverest.io_instancepresets.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/monitoring.openeverest.io_monitoringclasses.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/monitoring.openeverest.io_monitoringdestinations.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/monitoring.openeverest.io_monitoringbindings.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/backup.openeverest.io_backupclasses.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/backup.openeverest.io_backups.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/backup.openeverest.io_restores.yaml
-	kubectl apply -f https://raw.githubusercontent.com/openeverest/openeverest/$(OPENEVEREST_BRANCH)/config/crd/bases/backup.openeverest.io_backupstorages.yaml
+	# Every core CRD, from the same OPENEVEREST_BRANCH the integration tests build the controller from,
+	# so CRDs that core adds, renames or removes don't need listing here.
+	kubectl apply --server-side --force-conflicts -k "https://github.com/openeverest/openeverest/api/crds?ref=$(OPENEVEREST_BRANCH)"
 	# TODO: install your operator's CRDs, e.g.:
 	# curl -fsSL https://raw.githubusercontent.com/<org>/<operator>/v$(OPERATOR_VERSION)/deploy/crd.yaml | kubectl apply --server-side -f -
 

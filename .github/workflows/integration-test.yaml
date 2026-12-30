@@ -39,7 +39,7 @@ env:
   # the CRDs serve the contract the chart is stamped with. Move it together
   # with go.mod. While go.mod requires a commit of core main whose contract
   # has changed since the last release, set it to main.
-  OPENEVEREST_BRANCH: v2.0.0-alpha.2
+  OPENEVEREST_BRANCH: v2.0.0-rc.1
 
 jobs:
   run:
